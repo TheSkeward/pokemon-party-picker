@@ -83,12 +83,12 @@ export const GEN9_HELD_ITEMS = [
     "name": "Chesto Berry"
   },
   {
-    "id": "mirrorherb",
-    "name": "Mirror Herb"
-  },
-  {
     "id": "redcard",
     "name": "Red Card"
+  },
+  {
+    "id": "mirrorherb",
+    "name": "Mirror Herb"
   },
   {
     "id": "widelens",
@@ -143,12 +143,12 @@ export const GEN9_HELD_ITEMS = [
     "name": "Muscle Band"
   },
   {
-    "id": "kingsrock",
-    "name": "King's Rock"
-  },
-  {
     "id": "powerherb",
     "name": "Power Herb"
+  },
+  {
+    "id": "kingsrock",
+    "name": "King's Rock"
   },
   {
     "id": "abilityshield",
@@ -191,16 +191,16 @@ export const GEN9_HELD_ITEMS = [
     "name": "Loaded Dice"
   },
   {
-    "id": "liechiberry",
-    "name": "Liechi Berry"
-  },
-  {
     "id": "whiteherb",
     "name": "White Herb"
   },
   {
     "id": "ejectpack",
     "name": "Eject Pack"
+  },
+  {
+    "id": "liechiberry",
+    "name": "Liechi Berry"
   },
   {
     "id": "normaliumz",
@@ -259,12 +259,12 @@ export const GEN9_HELD_ITEMS = [
     "name": "Electric Seed"
   },
   {
-    "id": "silkscarf",
-    "name": "Silk Scarf"
-  },
-  {
     "id": "blackbelt",
     "name": "Black Belt"
+  },
+  {
+    "id": "silkscarf",
+    "name": "Silk Scarf"
   },
   {
     "id": "keeberry",
@@ -283,12 +283,12 @@ export const GEN9_HELD_ITEMS = [
     "name": "Petaya Berry"
   },
   {
-    "id": "absorbbulb",
-    "name": "Absorb Bulb"
-  },
-  {
     "id": "lightclay",
     "name": "Light Clay"
+  },
+  {
+    "id": "absorbbulb",
+    "name": "Absorb Bulb"
   },
   {
     "id": "blacksludge",
@@ -307,12 +307,12 @@ export const GEN9_HELD_ITEMS = [
     "name": "Big Root"
   },
   {
-    "id": "groundiumz",
-    "name": "Groundium Z"
-  },
-  {
     "id": "darkiniumz",
     "name": "Darkinium Z"
+  },
+  {
+    "id": "groundiumz",
+    "name": "Groundium Z"
   },
   {
     "id": "chopleberry",
@@ -371,12 +371,12 @@ export const GEN9_HELD_ITEMS = [
     "name": "Icium Z"
   },
   {
-    "id": "utilityumbrella",
-    "name": "Utility Umbrella"
-  },
-  {
     "id": "mistyseed",
     "name": "Misty Seed"
+  },
+  {
+    "id": "utilityumbrella",
+    "name": "Utility Umbrella"
   },
   {
     "id": "charcoal",
@@ -387,16 +387,16 @@ export const GEN9_HELD_ITEMS = [
     "name": "Ring Target"
   },
   {
+    "id": "mysticwater",
+    "name": "Mystic Water"
+  },
+  {
     "id": "shucaberry",
     "name": "Shuca Berry"
   },
   {
     "id": "gripclaw",
     "name": "Grip Claw"
-  },
-  {
-    "id": "mysticwater",
-    "name": "Mystic Water"
   },
   {
     "id": "leppaberry",
@@ -423,12 +423,12 @@ export const GEN9_HELD_ITEMS = [
     "name": "Rockium Z"
   },
   {
-    "id": "punchingglove",
-    "name": "Punching Glove"
-  },
-  {
     "id": "miracleseed",
     "name": "Miracle Seed"
+  },
+  {
+    "id": "punchingglove",
+    "name": "Punching Glove"
   },
   {
     "id": "lightball",
@@ -437,6 +437,10 @@ export const GEN9_HELD_ITEMS = [
   {
     "id": "persimberry",
     "name": "Persim Berry"
+  },
+  {
+    "id": "hardstone",
+    "name": "Hard Stone"
   },
   {
     "id": "softsand",
@@ -451,10 +455,6 @@ export const GEN9_HELD_ITEMS = [
     "name": "Fairium Z"
   },
   {
-    "id": "hardstone",
-    "name": "Hard Stone"
-  },
-  {
     "id": "fistplate",
     "name": "Fist Plate"
   },
@@ -467,12 +467,12 @@ export const GEN9_HELD_ITEMS = [
     "name": "Smooth Rock"
   },
   {
-    "id": "fairyfeather",
-    "name": "Fairy Feather"
-  },
-  {
     "id": "bindingband",
     "name": "Binding Band"
+  },
+  {
+    "id": "fairyfeather",
+    "name": "Fairy Feather"
   },
   {
     "id": "ghostiumz",
@@ -499,12 +499,12 @@ export const GEN9_HELD_ITEMS = [
     "name": "Magnet"
   },
   {
-    "id": "flameplate",
-    "name": "Flame Plate"
-  },
-  {
     "id": "flyiniumz",
     "name": "Flyinium Z"
+  },
+  {
+    "id": "flameplate",
+    "name": "Flame Plate"
   },
   {
     "id": "twistedspoon",
@@ -519,12 +519,12 @@ export const GEN9_HELD_ITEMS = [
     "name": "Dragon Fang"
   },
   {
-    "id": "chartiberry",
-    "name": "Charti Berry"
-  },
-  {
     "id": "shedshell",
     "name": "Shed Shell"
+  },
+  {
+    "id": "chartiberry",
+    "name": "Charti Berry"
   },
   {
     "id": "cobaberry",
@@ -543,56 +543,60 @@ export const GEN9_HELD_ITEMS = [
     "name": "Metal Coat"
   },
   {
-    "id": "buginiumz",
-    "name": "Buginium Z"
-  },
-  {
     "id": "spelltag",
     "name": "Spell Tag"
+  },
+  {
+    "id": "buginiumz",
+    "name": "Buginium Z"
   },
   {
     "id": "bignugget",
     "name": "Big Nugget"
   },
   {
-    "id": "meadowplate",
-    "name": "Meadow Plate"
-  },
-  {
     "id": "roseliberry",
     "name": "Roseli Berry"
   },
   {
-    "id": "poisoniumz",
-    "name": "Poisonium Z"
+    "id": "meadowplate",
+    "name": "Meadow Plate"
   },
   {
-    "id": "babiriberry",
-    "name": "Babiri Berry"
+    "id": "pechaberry",
+    "name": "Pecha Berry"
   },
   {
     "id": "rawstberry",
     "name": "Rawst Berry"
   },
   {
-    "id": "rindoberry",
-    "name": "Rindo Berry"
+    "id": "babiriberry",
+    "name": "Babiri Berry"
   },
   {
-    "id": "dragoniumz",
-    "name": "Dragonium Z"
+    "id": "poisoniumz",
+    "name": "Poisonium Z"
+  },
+  {
+    "id": "rindoberry",
+    "name": "Rindo Berry"
   },
   {
     "id": "powerband",
     "name": "Power Band"
   },
   {
+    "id": "rowapberry",
+    "name": "Rowap Berry"
+  },
+  {
     "id": "sharpbeak",
     "name": "Sharp Beak"
   },
   {
-    "id": "pechaberry",
-    "name": "Pecha Berry"
+    "id": "dragoniumz",
+    "name": "Dragonium Z"
   },
   {
     "id": "kasibberry",
@@ -627,40 +631,36 @@ export const GEN9_HELD_ITEMS = [
     "name": "Silver Powder"
   },
   {
-    "id": "mindplate",
-    "name": "Mind Plate"
-  },
-  {
-    "id": "rowapberry",
-    "name": "Rowap Berry"
-  },
-  {
     "id": "poweranklet",
     "name": "Power Anklet"
+  },
+  {
+    "id": "mindplate",
+    "name": "Mind Plate"
   },
   {
     "id": "icicleplate",
     "name": "Icicle Plate"
   },
   {
-    "id": "dracoplate",
-    "name": "Draco Plate"
+    "id": "dreadplate",
+    "name": "Dread Plate"
   },
   {
     "id": "ironplate",
     "name": "Iron Plate"
   },
   {
-    "id": "dreadplate",
-    "name": "Dread Plate"
-  },
-  {
-    "id": "stoneplate",
-    "name": "Stone Plate"
+    "id": "dracoplate",
+    "name": "Draco Plate"
   },
   {
     "id": "skyplate",
     "name": "Sky Plate"
+  },
+  {
+    "id": "stoneplate",
+    "name": "Stone Plate"
   },
   {
     "id": "powerbracer",
@@ -671,12 +671,12 @@ export const GEN9_HELD_ITEMS = [
     "name": "Spooky Plate"
   },
   {
-    "id": "icyrock",
-    "name": "Icy Rock"
-  },
-  {
     "id": "insectplate",
     "name": "Insect Plate"
+  },
+  {
+    "id": "icyrock",
+    "name": "Icy Rock"
   },
   {
     "id": "payapaberry",
@@ -711,10 +711,6 @@ export const GEN9_HELD_ITEMS = [
     "name": "Haban Berry"
   },
   {
-    "id": "toxicplate",
-    "name": "Toxic Plate"
-  },
-  {
     "id": "laxincense",
     "name": "Lax Incense"
   },
@@ -723,12 +719,20 @@ export const GEN9_HELD_ITEMS = [
     "name": "Power Belt"
   },
   {
+    "id": "toxicplate",
+    "name": "Toxic Plate"
+  },
+  {
     "id": "tangaberry",
     "name": "Tanga Berry"
   },
   {
     "id": "floatstone",
     "name": "Float Stone"
+  },
+  {
+    "id": "masterball",
+    "name": "Master Ball"
   },
   {
     "id": "waveincense",
@@ -743,10 +747,6 @@ export const GEN9_HELD_ITEMS = [
     "name": "Sea Incense"
   },
   {
-    "id": "masterball",
-    "name": "Master Ball"
-  },
-  {
     "id": "oddincense",
     "name": "Odd Incense"
   },
@@ -755,16 +755,16 @@ export const GEN9_HELD_ITEMS = [
     "name": "Water Stone"
   },
   {
-    "id": "destinyknot",
-    "name": "Destiny Knot"
+    "id": "aspearberry",
+    "name": "Aspear Berry"
   },
   {
     "id": "fullincense",
     "name": "Full Incense"
   },
   {
-    "id": "aspearberry",
-    "name": "Aspear Berry"
+    "id": "destinyknot",
+    "name": "Destiny Knot"
   },
   {
     "id": "leafstone",
@@ -775,24 +775,32 @@ export const GEN9_HELD_ITEMS = [
     "name": "Rare Bone"
   },
   {
-    "id": "firestone",
-    "name": "Fire Stone"
-  },
-  {
     "id": "roseincense",
     "name": "Rose Incense"
   },
   {
-    "id": "beastball",
-    "name": "Beast Ball"
+    "id": "firestone",
+    "name": "Fire Stone"
   },
   {
     "id": "machobrace",
     "name": "Macho Brace"
   },
   {
+    "id": "beastball",
+    "name": "Beast Ball"
+  },
+  {
     "id": "grepaberry",
     "name": "Grepa Berry"
+  },
+  {
+    "id": "heavyball",
+    "name": "Heavy Ball"
+  },
+  {
+    "id": "firememory",
+    "name": "Fire Memory"
   },
   {
     "id": "healball",
@@ -803,20 +811,12 @@ export const GEN9_HELD_ITEMS = [
     "name": "Poke Ball"
   },
   {
-    "id": "heavyball",
-    "name": "Heavy Ball"
-  },
-  {
     "id": "watermemory",
     "name": "Water Memory"
   },
   {
     "id": "auspiciousarmor",
     "name": "Auspicious Armor"
-  },
-  {
-    "id": "firememory",
-    "name": "Fire Memory"
   },
   {
     "id": "sunstone",
@@ -871,6 +871,10 @@ export const GEN9_HELD_ITEMS = [
     "name": "Gold Bottle Cap"
   },
   {
+    "id": "prettyfeather",
+    "name": "Pretty Feather"
+  },
+  {
     "id": "reapercloth",
     "name": "Reaper Cloth"
   },
@@ -895,8 +899,8 @@ export const GEN9_HELD_ITEMS = [
     "name": "Malicious Armor"
   },
   {
-    "id": "prettyfeather",
-    "name": "Pretty Feather"
+    "id": "starsweet",
+    "name": "Star Sweet"
   },
   {
     "id": "electricmemory",
@@ -955,6 +959,10 @@ export const GEN9_HELD_ITEMS = [
     "name": "Fighting Memory"
   },
   {
+    "id": "leek",
+    "name": "Leek"
+  },
+  {
     "id": "stick",
     "name": "Stick"
   },
@@ -973,10 +981,6 @@ export const GEN9_HELD_ITEMS = [
   {
     "id": "electirizer",
     "name": "Electirizer"
-  },
-  {
-    "id": "leek",
-    "name": "Leek"
   },
   {
     "id": "loveball",
@@ -1103,10 +1107,6 @@ export const GEN9_HELD_ITEMS = [
     "name": "Red Orb"
   },
   {
-    "id": "starsweet",
-    "name": "Star Sweet"
-  },
-  {
     "id": "blastoisinite",
     "name": "Blastoisinite"
   },
@@ -1121,6 +1121,10 @@ export const GEN9_HELD_ITEMS = [
   {
     "id": "coverfossil",
     "name": "Cover Fossil"
+  },
+  {
+    "id": "diveball",
+    "name": "Dive Ball"
   },
   {
     "id": "flyingmemory",
@@ -1263,6 +1267,10 @@ export const GEN9_HELD_ITEMS = [
     "name": "Blue Orb"
   },
   {
+    "id": "bottlecap",
+    "name": "Bottle Cap"
+  },
+  {
     "id": "bugmemory",
     "name": "Bug Memory"
   },
@@ -1319,20 +1327,12 @@ export const GEN9_HELD_ITEMS = [
     "name": "Banettite"
   },
   {
-    "id": "bottlecap",
-    "name": "Bottle Cap"
-  },
-  {
     "id": "burndrive",
     "name": "Burn Drive"
   },
   {
     "id": "decidiumz",
     "name": "Decidium Z"
-  },
-  {
-    "id": "diveball",
-    "name": "Dive Ball"
   },
   {
     "id": "dousedrive",

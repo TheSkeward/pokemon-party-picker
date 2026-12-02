@@ -115,12 +115,12 @@ export const GEN5_HELD_ITEMS = [
     "name": "Red Card"
   },
   {
-    "id": "toxicorb",
-    "name": "Toxic Orb"
-  },
-  {
     "id": "scopelens",
     "name": "Scope Lens"
+  },
+  {
+    "id": "toxicorb",
+    "name": "Toxic Orb"
   },
   {
     "id": "custapberry",
@@ -151,12 +151,12 @@ export const GEN5_HELD_ITEMS = [
     "name": "Black Glasses"
   },
   {
-    "id": "blackbelt",
-    "name": "Black Belt"
-  },
-  {
     "id": "ejectbutton",
     "name": "Eject Button"
+  },
+  {
+    "id": "blackbelt",
+    "name": "Black Belt"
   },
   {
     "id": "damprock",
@@ -299,16 +299,16 @@ export const GEN5_HELD_ITEMS = [
     "name": "Ground Gem"
   },
   {
+    "id": "hardstone",
+    "name": "Hard Stone"
+  },
+  {
     "id": "masterball",
     "name": "Master Ball"
   },
   {
     "id": "darkgem",
     "name": "Dark Gem"
-  },
-  {
-    "id": "hardstone",
-    "name": "Hard Stone"
   },
   {
     "id": "starfberry",
@@ -367,20 +367,20 @@ export const GEN5_HELD_ITEMS = [
     "name": "Cheri Berry"
   },
   {
-    "id": "persimberry",
-    "name": "Persim Berry"
-  },
-  {
-    "id": "colburberry",
-    "name": "Colbur Berry"
-  },
-  {
     "id": "gripclaw",
     "name": "Grip Claw"
   },
   {
     "id": "pechaberry",
     "name": "Pecha Berry"
+  },
+  {
+    "id": "persimberry",
+    "name": "Persim Berry"
+  },
+  {
+    "id": "colburberry",
+    "name": "Colbur Berry"
   },
   {
     "id": "wacanberry",
@@ -443,16 +443,16 @@ export const GEN5_HELD_ITEMS = [
     "name": "Psychic Gem"
   },
   {
+    "id": "bindingband",
+    "name": "Binding Band"
+  },
+  {
     "id": "ghostgem",
     "name": "Ghost Gem"
   },
   {
     "id": "passhoberry",
     "name": "Passho Berry"
-  },
-  {
-    "id": "bindingband",
-    "name": "Binding Band"
   },
   {
     "id": "skyplate",
@@ -511,6 +511,10 @@ export const GEN5_HELD_ITEMS = [
     "name": "Sea Incense"
   },
   {
+    "id": "smoothrock",
+    "name": "Smooth Rock"
+  },
+  {
     "id": "machobrace",
     "name": "Macho Brace"
   },
@@ -519,8 +523,8 @@ export const GEN5_HELD_ITEMS = [
     "name": "Rock Incense"
   },
   {
-    "id": "smoothrock",
-    "name": "Smooth Rock"
+    "id": "spelltag",
+    "name": "Spell Tag"
   },
   {
     "id": "insectplate",
@@ -529,10 +533,6 @@ export const GEN5_HELD_ITEMS = [
   {
     "id": "poisongem",
     "name": "Poison Gem"
-  },
-  {
-    "id": "spelltag",
-    "name": "Spell Tag"
   },
   {
     "id": "payapaberry",
@@ -611,12 +611,12 @@ export const GEN5_HELD_ITEMS = [
     "name": "Mail"
   },
   {
-    "id": "silverpowder",
-    "name": "Silver Powder"
-  },
-  {
     "id": "habanberry",
     "name": "Haban Berry"
+  },
+  {
+    "id": "silverpowder",
+    "name": "Silver Powder"
   },
   {
     "id": "spookyplate",
@@ -719,6 +719,10 @@ export const GEN5_HELD_ITEMS = [
     "name": "Level Ball"
   },
   {
+    "id": "lustrousorb",
+    "name": "Lustrous Orb"
+  },
+  {
     "id": "thunderstone",
     "name": "Thunder Stone"
   },
@@ -733,10 +737,6 @@ export const GEN5_HELD_ITEMS = [
   {
     "id": "fastball",
     "name": "Fast Ball"
-  },
-  {
-    "id": "lustrousorb",
-    "name": "Lustrous Orb"
   },
   {
     "id": "tamatoberry",
@@ -915,6 +915,10 @@ export const GEN5_HELD_ITEMS = [
     "name": "Soul Dew"
   },
   {
+    "id": "cornnberry",
+    "name": "Cornn Berry"
+  },
+  {
     "id": "dragonscale",
     "name": "Dragon Scale"
   },
@@ -929,10 +933,6 @@ export const GEN5_HELD_ITEMS = [
   {
     "id": "clawfossil",
     "name": "Claw Fossil"
-  },
-  {
-    "id": "cornnberry",
-    "name": "Cornn Berry"
   },
   {
     "id": "coverfossil",

@@ -95,16 +95,16 @@ export const GEN4_HELD_ITEMS = [
     "name": "Mental Herb"
   },
   {
+    "id": "muscleband",
+    "name": "Muscle Band"
+  },
+  {
     "id": "scopelens",
     "name": "Scope Lens"
   },
   {
     "id": "berryjuice",
     "name": "Berry Juice"
-  },
-  {
-    "id": "muscleband",
-    "name": "Muscle Band"
   },
   {
     "id": "flameorb",
@@ -175,12 +175,12 @@ export const GEN4_HELD_ITEMS = [
     "name": "White Herb"
   },
   {
-    "id": "razorfang",
-    "name": "Razor Fang"
-  },
-  {
     "id": "lightclay",
     "name": "Light Clay"
+  },
+  {
+    "id": "razorfang",
+    "name": "Razor Fang"
   },
   {
     "id": "ironball",
@@ -251,12 +251,12 @@ export const GEN4_HELD_ITEMS = [
     "name": "Icicle Plate"
   },
   {
-    "id": "laggingtail",
-    "name": "Lagging Tail"
-  },
-  {
     "id": "starfberry",
     "name": "Starf Berry"
+  },
+  {
+    "id": "laggingtail",
+    "name": "Lagging Tail"
   },
   {
     "id": "earthplate",
@@ -315,6 +315,10 @@ export const GEN4_HELD_ITEMS = [
     "name": "Yache Berry"
   },
   {
+    "id": "wikiberry",
+    "name": "Wiki Berry"
+  },
+  {
     "id": "meadowplate",
     "name": "Meadow Plate"
   },
@@ -323,16 +327,12 @@ export const GEN4_HELD_ITEMS = [
     "name": "Poison Barb"
   },
   {
-    "id": "wikiberry",
-    "name": "Wiki Berry"
+    "id": "persimberry",
+    "name": "Persim Berry"
   },
   {
     "id": "passhoberry",
     "name": "Passho Berry"
-  },
-  {
-    "id": "persimberry",
-    "name": "Persim Berry"
   },
   {
     "id": "splashplate",
@@ -347,16 +347,16 @@ export const GEN4_HELD_ITEMS = [
     "name": "Pecha Berry"
   },
   {
-    "id": "seaincense",
-    "name": "Sea Incense"
-  },
-  {
     "id": "dreadplate",
     "name": "Dread Plate"
   },
   {
     "id": "gripclaw",
     "name": "Grip Claw"
+  },
+  {
+    "id": "seaincense",
+    "name": "Sea Incense"
   },
   {
     "id": "spelltag",
@@ -379,20 +379,20 @@ export const GEN4_HELD_ITEMS = [
     "name": "Rindo Berry"
   },
   {
-    "id": "insectplate",
-    "name": "Insect Plate"
-  },
-  {
     "id": "shedshell",
     "name": "Shed Shell"
   },
   {
-    "id": "sharpbeak",
-    "name": "Sharp Beak"
+    "id": "insectplate",
+    "name": "Insect Plate"
   },
   {
     "id": "lightball",
     "name": "Light Ball"
+  },
+  {
+    "id": "sharpbeak",
+    "name": "Sharp Beak"
   },
   {
     "id": "zapplate",
@@ -403,12 +403,12 @@ export const GEN4_HELD_ITEMS = [
     "name": "Kasib Berry"
   },
   {
-    "id": "chilanberry",
-    "name": "Chilan Berry"
-  },
-  {
     "id": "mail",
     "name": "Mail"
+  },
+  {
+    "id": "chilanberry",
+    "name": "Chilan Berry"
   },
   {
     "id": "rockincense",
@@ -659,12 +659,12 @@ export const GEN4_HELD_ITEMS = [
     "name": "Old Amber"
   },
   {
-    "id": "powerlens",
-    "name": "Power Lens"
-  },
-  {
     "id": "pinapberry",
     "name": "Pinap Berry"
+  },
+  {
+    "id": "powerlens",
+    "name": "Power Lens"
   },
   {
     "id": "quickpowder",

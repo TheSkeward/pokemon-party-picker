@@ -503,12 +503,12 @@ export const GEN7_HELD_ITEMS = [
     "name": "Zap Plate"
   },
   {
-    "id": "rawstberry",
-    "name": "Rawst Berry"
-  },
-  {
     "id": "miracleseed",
     "name": "Miracle Seed"
+  },
+  {
+    "id": "rawstberry",
+    "name": "Rawst Berry"
   },
   {
     "id": "meadowplate",
@@ -675,12 +675,12 @@ export const GEN7_HELD_ITEMS = [
     "name": "Aspear Berry"
   },
   {
-    "id": "poweranklet",
-    "name": "Power Anklet"
-  },
-  {
     "id": "rarebone",
     "name": "Rare Bone"
+  },
+  {
+    "id": "poweranklet",
+    "name": "Power Anklet"
   },
   {
     "id": "beastball",
