@@ -143,6 +143,27 @@ export function parseLockedMoves(query, pokemonIndex) {
 }
 
 /**
+ * Known moves: a move written with a leading plus inside the braces
+ * ("Riolu {+Bullet Punch}") is one the Pokémon in hand already knows, as a
+ * wild or gift Pokémon may arrive with an egg move long before the daycare.
+ * It is usable now whatever its routes, and it is not a lock: the builder
+ * seats it only on its merits. Names are kept as written, without the plus;
+ * input-groups.js resolves them against the move catalog.
+ * @param {string} query
+ * @param {Array<Object>} pokemonIndex
+ * @return {Map<string, !Array<string>>} Normalized name -> move names.
+ */
+export function parseKnownMoves(query, pokemonIndex) {
+  const known = new Map();
+  for (const entry of poolEntries(query, pokemonIndex).values()) {
+    if (entry.knownMoves.length) {
+      known.set(normalizeName(entry.canonical), entry.knownMoves);
+    }
+  }
+  return known;
+}
+
+/**
  * Rewrites the pool text in canonical form with one entry locked or
  * unlocked. Same output shape as normalizePoolText.
  * @param {string} query
@@ -163,9 +184,9 @@ export function setPoolEntryLock(query, name, locked, pokemonIndex) {
  * @param {string} query
  * @param {Array<Object>} pokemonIndex
  * @return {string} Deduplicated canonical names, alphabetized, each keeping
- *     its lock, keep and exact markers, ability annotation and move lock. Plain
- *     entries share comma-joined lines; an entry with an ability or a move
- *     lock stands on its own line.
+ *     its lock, keep and exact markers, ability annotation, move locks and
+ *     known moves. Plain entries share comma-joined lines; an entry with an
+ *     ability or a braced move stands on its own line.
  *     Annotations must survive normalization: the widget normalizes the pool
  *     text before every optimize, so anything dropped here never reaches
  *     the optimizer.
@@ -177,10 +198,11 @@ export function normalizePoolText(query, pokemonIndex) {
 /**
  * @return {Map<string, {canonical: string, ability: ?string,
  *     locked: boolean, kept: boolean, exact: boolean,
- *     metLevel: ?(number|true), moves: !Array<string>}>} Normalized name ->
- *     entry, deduplicated; a name locked, kept, marked exact or annotated on
- *     any of its occurrences keeps that fact, and its move locks accumulate
- *     in order.
+ *     metLevel: ?(number|true), moves: !Array<string>,
+ *     knownMoves: !Array<string>}>} Normalized name -> entry, deduplicated;
+ *     a name locked, kept, marked exact or annotated on any of its
+ *     occurrences keeps that fact, and its move locks and known moves
+ *     accumulate in order.
  */
 function poolEntries(query, pokemonIndex) {
   const annotations = parseAbilityAnnotations(query, pokemonIndex);
@@ -201,6 +223,7 @@ function poolEntries(query, pokemonIndex) {
         exact: false,
         metLevel: null,
         moves: [],
+        knownMoves: [],
       };
       if (hasLockMarker(part)) entry.locked = true;
       if (hasKeepMarker(part)) entry.kept = true;
@@ -209,6 +232,11 @@ function poolEntries(query, pokemonIndex) {
       for (const move of movesOf(part)) {
         if (!entry.moves.some((seen) => sameMove(seen, move))) {
           entry.moves.push(move);
+        }
+      }
+      for (const move of movesOf(part, true)) {
+        if (!entry.knownMoves.some((seen) => sameMove(seen, move))) {
+          entry.knownMoves.push(move);
         }
       }
       entries.set(key, entry);
@@ -231,6 +259,9 @@ const MET_DIGITS = /@\s*\d{1,3}(?!\d)/;
 // separated. Braces, because parentheses and brackets carry the ability
 // annotation and the comma separates entries.
 const MOVE_LOCK = /\{([^}]*)\}/g;
+// "{+Bullet Punch}": a leading plus marks a move the Pokémon already knows
+// rather than a lock, so one pair of braces can carry both.
+const KNOWN_MOVE = /^\+\s*/;
 
 function stripMoveLock(token) {
   return String(token || '').replace(MOVE_LOCK, ' ');
@@ -238,12 +269,15 @@ function stripMoveLock(token) {
 
 const sameMove = (a, b) => a.toLowerCase() === b.toLowerCase();
 
-// The locked move names of a token, as written, deduplicated.
-function movesOf(token) {
+// The braced move names of a token, as written, deduplicated: the locks, or
+// with `known` the moves marked as already known, without their plus.
+function movesOf(token, known = false) {
   const names = [];
   for (const match of String(token || '').matchAll(MOVE_LOCK)) {
     for (const raw of match[1].split('/')) {
-      const name = raw.trim().replace(/\s+/g, ' ');
+      const text = raw.trim();
+      if (KNOWN_MOVE.test(text) !== known) continue;
+      const name = text.replace(KNOWN_MOVE, '').replace(/\s+/g, ' ');
       if (name && !names.some((seen) => sameMove(seen, name))) {
         names.push(name);
       }
@@ -300,13 +334,15 @@ function hasExactMarker(token) {
 
 // The pool text written back: alphabetical, with each run of plain entries
 // (a name and its markers) comma-joined on one line and every entry that
-// carries an ability or a move lock on a line of its own, so a pool of bare
-// names stays one line and an annotated entry reads at a glance.
+// carries an ability or a braced move on a line of its own, so a pool of
+// bare names stays one line and an annotated entry reads at a glance.
 function formatPoolEntries(entries) {
   const formatted = [...entries.values()]
     .map((entry) => ({
       text: formatPoolEntry(entry),
-      annotated: Boolean(entry.ability || entry.moves.length),
+      annotated: Boolean(
+        entry.ability || entry.moves.length || entry.knownMoves.length,
+      ),
     }))
     .sort((a, b) => a.text.localeCompare(b.text));
   const lines = [];
@@ -327,14 +363,16 @@ function formatPoolEntries(entries) {
   return lines.join('\n');
 }
 
+// The locks lead the braces and the known moves follow, each with its plus.
 function formatPoolEntry({
-  canonical, ability, locked, kept, exact, metLevel, moves,
+  canonical, ability, locked, kept, exact, metLevel, moves, knownMoves,
 }) {
+  const braced = [...moves, ...knownMoves.map((name) => `+${name}`)];
   return canonical +
     (metLevel === true ? '@' : metLevel ? `@${metLevel}` : '') +
     (exact ? '=' : '') + (locked ? '!' : '') + (kept ? '*' : '') +
     (ability ? ` (${ability})` : '') +
-    (moves.length ? ` {${moves.join(' / ')}}` : '');
+    (braced.length ? ` {${braced.join(' / ')}}` : '');
 }
 
 function extractPoolNames(query, pokemonIndex) {

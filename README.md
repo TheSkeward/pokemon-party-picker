@@ -60,8 +60,16 @@ https://theskeward.github.io/pokemon-party-picker/
   waits, and the readiness line says when it arrives. A lock learned only
   before evolving (`Gastrodon {Recover}`) is taken as already held: it
   seats at no cost and the card names the hold.
+- Mark a move the Pokemon already knows with a plus inside the braces
+  (`Riolu {+Bullet Punch}`), as when a wild or gift Pokemon arrives with an
+  egg move before the daycare opens. The move is available now at no cost
+  on the Pokemon and everything it evolves into, whatever its routes, even
+  one its learnset lacks; the readiness line calls it already known. It is
+  not a lock: the optimizer seats it only on its merits. One pair of braces
+  can carry both (`Riolu {Crunch / +Bullet Punch}`), and a move written both
+  ways (`{Bullet Punch / +Bullet Punch}`) is known and locked.
 - The pool is written back alphabetized after each optimize: plain entries
-  share comma-joined lines, and an entry with an ability or a move lock
+  share comma-joined lines, and an entry with an ability or a braced move
   stands on its own line.
 - The donor box is your whole box: everything you add to the pool lands
   there and stays when you remove it from the pool. Donors supply egg moves,

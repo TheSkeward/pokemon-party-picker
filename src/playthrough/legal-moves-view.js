@@ -18,6 +18,8 @@ import { mechanics } from '../games/legality.js';
 
 const HIDDEN_MOVESET_ENTRY_KEYS = new Set(['other', 'nothing']);
 const SOURCE_TONE = {
+  // A move the Pokémon already knows wears the free route's tone.
+  known: 'level',
   'level-up': 'level',
   relearner: 'relearner',
   tm: 'machine',

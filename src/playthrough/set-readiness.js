@@ -167,9 +167,15 @@ export function computeSetReadiness({
     }
 
     if (isMoveAvailable(id)) {
+      // A move the pool says the Pokémon knows ("Riolu {+Bullet Punch}")
+      // says so, since nothing else on the line explains an egg move that is
+      // ready before the daycare.
+      const known = availableMoves
+        .find((move) => move.id === id)
+        ?.availableSources?.some((source) => source.kind === 'known');
       return isLevelScalingMove(id)
         ? { id, label, status: 'scaling', detail: 'level-scaling — full power at 100' }
-        : { id, label, status: 'ready', detail: '' };
+        : { id, label, status: 'ready', detail: known ? 'already known' : '' };
     }
 
     const raw = rawById.get(id);

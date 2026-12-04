@@ -29,9 +29,9 @@ function isExactEntry(input, progression = {}) {
 
 /**
  * Whether a pool entry describes the Pokémon in hand rather than its line:
- * a caught ability, a move lock, a met level or an exact mark is a fact
- * about one individual, so that entry fields only what it can itself
- * become, never a form the line could only hatch.
+ * a caught ability, a move lock, a known move, a met level or an exact mark
+ * is a fact about one individual, so that entry fields only what it can
+ * itself become, never a form the line could only hatch.
  * @param {?Object} input
  * @param {!Object=} progression With the pool's marks stamped in.
  * @param {?Map<string, string>=} abilityAnnotations
@@ -45,6 +45,7 @@ function describesIndividual(
   if (!input?.id) return false;
   if (abilityAnnotations?.get(normalizeName(input.name))) return true;
   if ((progression?.lockedMovesByPokemon?.[input.id] || []).length) return true;
+  if ((progression?.knownMovesByPokemon?.[input.id] || []).length) return true;
   if (isExactEntry(input, progression)) return true;
   return progression?.metLevelByPokemon?.[input.id] != null;
 }

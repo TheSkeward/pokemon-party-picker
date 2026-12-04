@@ -330,6 +330,7 @@ const POOL_ENTRY_MARKS = [
   ['Musharna@', 'arrived already evolved: no moves only Munna learns'],
   ['Eevee (Adaptability)', 'caught with that ability'],
   ['Meowstic {Thunder Wave / Psychic}', 'locks those moves into its set'],
+  ['Riolu {+Bullet Punch}', 'already knows it: usable now, not locked'],
 ];
 
 // The pool's status line and the optimize progress under it. Both keep
@@ -532,7 +533,7 @@ function renderResult({
           <p class="muted" data-progression-stale-warning ${progressionStale ? '' : 'hidden'}>Progression changed after this team was optimized. Re-optimize before trusting row scores or legal move notes.</p>
           ${renderOutsideMonotype(result, state.progression)}
           ${result.ignoredLocks?.length ? `<p class="muted">Locked but not fieldable at this progression, so ignored: ${escapeHtml(result.ignoredLocks.join(', '))}.</p>` : ''}
-          ${result.ignoredMoveLocks?.length ? `<p class="muted">Locked moves no move in the game answers to, so ignored: ${escapeHtml(result.ignoredMoveLocks.map((lock) => `${lock.name} {${lock.move}}`).join(', '))}.</p>` : ''}
+          ${result.ignoredMoveLocks?.length ? `<p class="muted">Braced moves no move in the game answers to, so ignored: ${escapeHtml(result.ignoredMoveLocks.map((lock) => `${lock.name} {${lock.known ? '+' : ''}${lock.move}}`).join(', '))}.</p>` : ''}
         </div>
       </div>
       ${renderSwapAuditCallout(result)}

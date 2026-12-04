@@ -3,7 +3,7 @@ import { getCheckpoint } from '../games/schedule.js';
 import { normalizeLevelCap } from './progression.js';
 import { dataUrl } from '../utils/data-url.js';
 import { getActiveGame } from '../games/registry.js';
-import { hydrateLegalMove } from '../move-meta.js';
+import { getMoveMetaById, hydrateLegalMove } from '../move-meta.js';
 import { moveId as toId, toId as toPokemonId } from '../utils/ids.js';
 import { dex } from '../games/dex.js';
 
@@ -574,7 +574,57 @@ export function getAvailableMoves(legalMoveData, progression = {}) {
     }
   }
 
-  return expandHiddenPower(moves, progression).sort(compareAvailableMoves);
+  const available = expandHiddenPower(moves, progression);
+  addKnownMoves(available, legalMoveData, progression);
+  return available.sort(compareAvailableMoves);
+}
+
+/**
+ * The moves the pool says the Pokémon in hand already knows ("Riolu
+ * {+Bullet Punch}"), added in place as available now at no cost: a wild or
+ * gift Pokémon can arrive with an egg move long before the daycare opens,
+ * and what it knows needs no route. The known source leads the move's
+ * sources, and a move it makes available holds no evolution back. A known
+ * move its learnset lacks (an event move) still counts, rebuilt from the
+ * move catalog, since the move is on the Pokémon. A bare Hidden Power is
+ * left out: its type follows the individual's IVs, so the plain mark names
+ * no move to plan with; "+Hidden Power Fire" does.
+ * @param {!Array<!Object>} moves getAvailableMoves' rows, extended in place.
+ * @param {?Object} legalMoveData
+ * @param {!Object} progression
+ */
+function addKnownMoves(moves, legalMoveData, progression) {
+  const knownIds = knownMoveIdsFor(progression, legalMoveData?.pokemonId);
+  if (!knownIds.length) return;
+  const learnset = new Map(
+    (legalMoveData?.moves || []).map((move) => [move.id, move]),
+  );
+  for (const id of knownIds) {
+    if (id === 'hiddenpower') continue;
+    const source = {
+      kind: 'known',
+      label: 'Already known',
+      level: null,
+      learnerId: null,
+      sourceTitle: 'The pool says this Pokémon already knows it.',
+    };
+    const row = moves.find((move) => move.id === id);
+    if (row) {
+      row.availableSources = [source, ...row.availableSources];
+      row.evolveAfter = null;
+      row.delayedEvolution = false;
+      continue;
+    }
+    const move = learnset.get(id) ||
+      (getMoveMetaById(id) ? hydrateLegalMove({ id, sources: {} }) : null);
+    if (!move) continue;
+    moves.push({
+      ...move,
+      availableSources: [source],
+      evolveAfter: null,
+      delayedEvolution: false,
+    });
+  }
 }
 
 // Hidden Power's real Gen 7 types — every type except Normal (impossible) and
@@ -694,12 +744,32 @@ export function receivedForm(legalMoveData, progression = {}) {
  * @return {!Array<string>}
  */
 export function lockedMoveIdsFor(progression = {}, pokemonId = null) {
-  const locks = progression.lockedMovesByPokemon;
-  if (!locks || !pokemonId) return [];
+  return lineMovesFor(progression.lockedMovesByPokemon, pokemonId);
+}
+
+/**
+ * The moves the pool says this line's Pokémon already knows ("Riolu
+ * {+Bullet Punch}"), read from progression.knownMovesByPokemon by the same
+ * walk as the locks, so a Riolu's egg move stays with the Lucario it
+ * becomes; empty when nothing on the line is marked.
+ * @param {!Object=} progression
+ * @param {?string=} pokemonId
+ * @return {!Array<string>}
+ */
+export function knownMoveIdsFor(progression = {}, pokemonId = null) {
+  return lineMovesFor(progression.knownMovesByPokemon, pokemonId);
+}
+
+// The first marked move list on the fielded form's ancestry: the form, a
+// Mega's base species, then each pre-evolution.
+function lineMovesFor(byPokemon, pokemonId) {
+  if (!byPokemon || !pokemonId) return [];
   const species = dex().progressionSpecies;
   const walked = new Set();
   for (let id = pokemonId; id && !walked.has(id);) {
-    if (Array.isArray(locks[id]) && locks[id].length) return locks[id];
+    if (Array.isArray(byPokemon[id]) && byPokemon[id].length) {
+      return byPokemon[id];
+    }
     walked.add(id);
     const record = species[id];
     id = (record?.isMega && record.baseSpeciesId) || record?.prevoId;
@@ -747,11 +817,13 @@ function getBestSourcePriority(move) {
 
 /**
  * Practical preference when several currently legal routes teach one move.
- * Natural level-up remains free; reusable machines come next, then the
- * one-time tutor unlock, then the Heart Scale-consuming relearner.
+ * A move the Pokémon already knows needs no route at all; natural level-up
+ * remains free; reusable machines come next, then the one-time tutor
+ * unlock, then the Heart Scale-consuming relearner.
  */
 export function getMoveSourcePriority(source) {
   const priorities = {
+    known: -1,
     'level-up': 0,
     tm: 1,
     tmx: 2,

@@ -1,6 +1,7 @@
 import { resolveQueryEntries } from '../data.js';
 import {
   parseExactNames,
+  parseKnownMoves,
   parseLockedMoves,
   parseMetLevels,
   parsePoolTokens,
@@ -41,22 +42,42 @@ function metLevelsByPokemonId(query, pokemonIndex) {
  * @return {!Object<string, !Array<string>>}
  */
 export function lockedMovesByPokemonId(query, pokemonIndex) {
-  return resolveMoveLocks(query, pokemonIndex).byId;
+  return resolveMoveNames(parseLockedMoves(query, pokemonIndex), query,
+    pokemonIndex).byId;
 }
 
 /**
- * The locked move names no move in the game answers to, with the entry
- * that carries each, for the pool's input report.
+ * The pool's known moves by species id ("Riolu {+Bullet Punch}" ->
+ * { riolu: ['bulletpunch'] }), resolved as the locks are.
  * @param {string} query
  * @param {Array<Object>} pokemonIndex
- * @return {!Array<{name: string, move: string}>}
+ * @return {!Object<string, !Array<string>>}
  */
-export function unknownMoveLocks(query, pokemonIndex) {
-  return resolveMoveLocks(query, pokemonIndex).unknown;
+export function knownMovesByPokemonId(query, pokemonIndex) {
+  return resolveMoveNames(parseKnownMoves(query, pokemonIndex), query,
+    pokemonIndex).byId;
 }
 
-function resolveMoveLocks(query, pokemonIndex) {
-  const byName = parseLockedMoves(query, pokemonIndex);
+/**
+ * The braced move names no move in the game answers to, with the entry
+ * that carries each, for the pool's input report; a known move's is marked
+ * `known`, so the report can write it as it was written.
+ * @param {string} query
+ * @param {Array<Object>} pokemonIndex
+ * @return {!Array<{name: string, move: string, known: (boolean|undefined)}>}
+ */
+export function unknownMoveLocks(query, pokemonIndex) {
+  const locks = resolveMoveNames(
+    parseLockedMoves(query, pokemonIndex), query, pokemonIndex);
+  const known = resolveMoveNames(
+    parseKnownMoves(query, pokemonIndex), query, pokemonIndex);
+  return [
+    ...locks.unknown,
+    ...known.unknown.map((entry) => ({ ...entry, known: true })),
+  ];
+}
+
+function resolveMoveNames(byName, query, pokemonIndex) {
   const byId = {};
   const unknown = [];
   if (!byName.size) return { byId, unknown };
@@ -100,9 +121,10 @@ function exactByPokemonId(query, pokemonIndex) {
 
 /**
  * The progression with the pool's per-entry marks stamped in: met levels as
- * metLevelByPokemon, move locks as lockedMovesByPokemon and exact marks as
- * exactByPokemon, so every legality pass (optimizer, analysis, legal-moves
- * panel, availability list) reads the same ones. The progression itself
+ * metLevelByPokemon, move locks as lockedMovesByPokemon, known moves as
+ * knownMovesByPokemon and exact marks as exactByPokemon, so every legality
+ * pass (optimizer, analysis, legal-moves panel, availability list) reads the
+ * same ones. The progression itself
  * when the pool carries none, so cache keys are untouched for pools without
  * them.
  * @param {!Object} progression
@@ -120,6 +142,10 @@ export function withPoolAnnotations(progression, query, pokemonIndex) {
   const lockedMovesByPokemon = lockedMovesByPokemonId(query, pokemonIndex);
   if (Object.keys(lockedMovesByPokemon).length) {
     marks.lockedMovesByPokemon = lockedMovesByPokemon;
+  }
+  const knownMovesByPokemon = knownMovesByPokemonId(query, pokemonIndex);
+  if (Object.keys(knownMovesByPokemon).length) {
+    marks.knownMovesByPokemon = knownMovesByPokemon;
   }
   const exactByPokemon = exactByPokemonId(query, pokemonIndex);
   if (Object.keys(exactByPokemon).length) {
