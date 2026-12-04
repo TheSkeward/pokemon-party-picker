@@ -1,5 +1,5 @@
 {
-  "finishedAt": "2026-12-03T15:39:53.930Z",
+  "finishedAt": "2026-12-04T22:52:17.106Z",
   "results": [
     {
       "script": "scrape-pkmn-teams.mjs",
@@ -41,14 +41,6 @@
       "script": "scrape-tournament-teams.mjs",
       "exitCode": 0,
       "outputTail": [
-        "tournament dump https://www.smogon.com/forums/threads/smbs-spl-x-team-dump.3650390/: FAILED — 400 https://www.smogon.com/forums/threads/smbs-spl-x-team-dump.3650390/",
-        "tournament dump https://www.smogon.com/forums/threads/spl-9-sm-ou-team-pulls-down-pants-dump-by-z0mog.3630442/: FAILED — 400 https://www.smogon.com/forums/threads/spl-9-sm-ou-team-pulls-down-pants-dump-by-z0mog.3630442/",
-        "tournament dump https://www.smogon.com/forums/threads/a-bunch-of-usm-lc-teams.3624477/: FAILED — 400 https://www.smogon.com/forums/threads/a-bunch-of-usm-lc-teams.3624477/",
-        "tournament dump https://www.smogon.com/forums/threads/lc-in-spl-8-replays-and-team-dump.3590611/: FAILED — 400 https://www.smogon.com/forums/threads/lc-in-spl-8-replays-and-team-dump.3590611/page-2",
-        "tournament dump https://www.smogon.com/forums/threads/upl-vii-dump.3650684/: FAILED — 400 https://www.smogon.com/forums/threads/upl-vii-dump.3650684/",
-        "tournament listing https://www.smogon.com/forums/forums/old-gen-metagames-circuits.475/?prefix_id=420: FAILED — 400 https://www.smogon.com/forums/forums/old-gen-metagames-circuits.475/?prefix_id=420",
-        "tournament listing https://www.smogon.com/forums/forums/old-gen-metagames-circuits.475/?prefix_id=432: FAILED — 400 https://www.smogon.com/forums/forums/old-gen-metagames-circuits.475/?prefix_id=432",
-        "tournament listing https://www.smogon.com/forums/forums/smogon-classic.334/: FAILED — 400 https://www.smogon.com/forums/forums/smogon-classic.334/",
         "tournament: +0 teams, +0 replays"
       ]
     },
@@ -56,10 +48,7 @@
       "script": "scrape-forum-teams.mjs",
       "exitCode": 0,
       "outputTail": [
-        "forum listing https://www.smogon.com/forums/forums/gen-7-competitive-discussion.249/: FAILED — 400 https://www.smogon.com/forums/forums/gen-7-competitive-discussion.249/",
-        "forum listing https://www.smogon.com/forums/forums/dpp/: FAILED — 400 https://www.smogon.com/forums/forums/dpp/",
-        "forum listing https://www.smogon.com/forums/forums/bw/: FAILED — 400 https://www.smogon.com/forums/forums/bw/",
-        "forums: page budget — 0 listing, 0 new-thread, 0 resume, 0 bumped, 0 recheck (0 deferred to next run, thread cap 100)",
+        "forums: page budget — 15 listing, 99 new-thread, 1 resume, 0 bumped, 0 recheck (365 deferred to next run, thread cap 100)",
         "forums: +0 teams this run"
       ]
     },
@@ -67,36 +56,36 @@
       "script": "scrape-replay-teams.mjs",
       "exitCode": 0,
       "outputTail": [
-        "gen4ou: +600 (archive 32578; tours 600, elite 0, fresh 0, rest 0)",
-        "gen4uu: +1 (archive 8710; tours 0, elite 0, fresh 1, rest 0)",
-        "gen4nu: +0 (archive 2587; tours 0, elite 0, fresh 0, rest 0)",
-        "gen4lc: +0 (archive 4014; tours 0, elite 0, fresh 0, rest 0)",
+        "gen4ou: +600 (archive 33178; tours 600, elite 0, fresh 0, rest 0)",
+        "gen4uu: +0 (archive 8710; tours 0, elite 0, fresh 0, rest 0)",
+        "gen4nu: +6 (archive 2593; tours 5, elite 0, fresh 1, rest 0)",
+        "gen4lc: +1 (archive 4015; tours 0, elite 0, fresh 1, rest 0)",
         "gen4doublesou: +0 (archive 1285; tours 0, elite 0, fresh 0, rest 0)",
         "gen4vgc2010: +0 (archive 820; tours 0, elite 0, fresh 0, rest 0)",
         "gen4vgc2009: +0 (archive 520; tours 0, elite 0, fresh 0, rest 0)",
-        "gen5ubers: +600 (archive 31507; tours 0, elite 0, fresh 4, rest 596)",
-        "gen5ou: +600 (archive 31652; tours 600, elite 0, fresh 0, rest 0)",
-        "gen5uu: +600 (archive 31500; tours 0, elite 0, fresh 20, rest 580)",
-        "gen5ru: +600 (archive 31500; tours 0, elite 0, fresh 1, rest 599)",
-        "gen5nu: +600 (archive 31500; tours 0, elite 0, fresh 0, rest 600)",
-        "gen5pu: +1 (archive 2162; tours 1, elite 0, fresh 0, rest 0)",
+        "gen5ubers: +600 (archive 32107; tours 0, elite 0, fresh 1, rest 599)",
+        "gen5ou: +600 (archive 32252; tours 600, elite 0, fresh 0, rest 0)",
+        "gen5uu: +600 (archive 32100; tours 0, elite 0, fresh 24, rest 576)",
+        "gen5ru: +600 (archive 32100; tours 1, elite 0, fresh 0, rest 599)",
+        "gen5nu: +600 (archive 32100; tours 1, elite 0, fresh 1, rest 598)",
+        "gen5pu: +3 (archive 2165; tours 3, elite 0, fresh 0, rest 0)",
         "gen5lc: +0 (archive 17244; tours 0, elite 0, fresh 0, rest 0)",
         "gen5doublesou: +0 (archive 3402; tours 0, elite 0, fresh 0, rest 0)",
         "gen5smogondoubles: +0 (archive 27850; tours 0, elite 0, fresh 0, rest 0)",
         "gen5gbudoubles: +0 (archive 1192; tours 0, elite 0, fresh 0, rest 0)",
-        "gen5vgc2013: +0 (archive 3741; tours 0, elite 0, fresh 0, rest 0)",
-        "gen5vgc2011: +7 (archive 315; tours 0, elite 0, fresh 7, rest 0)",
-        "gen9nationaldexubers: +600 (archive 30600; tours 0, elite 0, fresh 113, rest 487)",
-        "gen9nationaldex: +600 (archive 31200; tours 600, elite 0, fresh 0, rest 0)",
-        "gen9nationaldexuu: +3 (archive 11560; tours 0, elite 0, fresh 3, rest 0)",
-        "gen9ru: +600 (archive 30027; tours 0, elite 0, fresh 22, rest 578)",
-        "gen9nu: +600 (archive 30647; tours 1, elite 0, fresh 5, rest 594)",
-        "gen9pu: +600 (archive 31200; tours 1, elite 0, fresh 7, rest 592)",
-        "gen9lc: +600 (archive 31200; tours 0, elite 0, fresh 18, rest 582)",
-        "gen9nationaldexdoubles: +600 (archive 31203; tours 0, elite 0, fresh 112, rest 488)",
-        "gen9doublesubers: +600 (archive 31200; tours 0, elite 0, fresh 41, rest 559)",
-        "gen9doublesou: +600 (archive 31200; tours 185, elite 0, fresh 128, rest 287)",
-        "gen9doublesuu: +4 (archive 18994; tours 0, elite 0, fresh 4, rest 0)"
+        "gen5vgc2013: +2 (archive 3743; tours 0, elite 0, fresh 2, rest 0)",
+        "gen5vgc2011: +0 (archive 315; tours 0, elite 0, fresh 0, rest 0)",
+        "gen9nationaldexubers: +600 (archive 31200; tours 0, elite 0, fresh 103, rest 497)",
+        "gen9nationaldex: +600 (archive 31800; tours 600, elite 0, fresh 0, rest 0)",
+        "gen9nationaldexuu: +4 (archive 11564; tours 0, elite 0, fresh 4, rest 0)",
+        "gen9ru: +600 (archive 30627; tours 1, elite 0, fresh 19, rest 580)",
+        "gen9nu: +600 (archive 31247; tours 6, elite 0, fresh 3, rest 591)",
+        "gen9pu: +600 (archive 31800; tours 4, elite 0, fresh 5, rest 591)",
+        "gen9lc: +600 (archive 31800; tours 5, elite 0, fresh 4, rest 591)",
+        "gen9nationaldexdoubles: +600 (archive 31803; tours 1, elite 0, fresh 174, rest 425)",
+        "gen9doublesubers: +600 (archive 31800; tours 0, elite 0, fresh 49, rest 551)",
+        "gen9doublesou: +600 (archive 31800; tours 158, elite 0, fresh 138, rest 304)",
+        "gen9doublesuu: +18 (archive 19012; tours 0, elite 0, fresh 18, rest 0)"
       ]
     }
   ]
