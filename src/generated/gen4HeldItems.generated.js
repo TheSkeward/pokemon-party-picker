@@ -67,12 +67,12 @@ export const GEN4_HELD_ITEMS = [
     "name": "Shell Bell"
   },
   {
-    "id": "focusband",
-    "name": "Focus Band"
-  },
-  {
     "id": "kingsrock",
     "name": "King's Rock"
+  },
+  {
+    "id": "focusband",
+    "name": "Focus Band"
   },
   {
     "id": "aguavberry",
@@ -275,16 +275,16 @@ export const GEN4_HELD_ITEMS = [
     "name": "Flame Plate"
   },
   {
+    "id": "machobrace",
+    "name": "Macho Brace"
+  },
+  {
     "id": "mindplate",
     "name": "Mind Plate"
   },
   {
     "id": "pokeball",
     "name": "Poke Ball"
-  },
-  {
-    "id": "machobrace",
-    "name": "Macho Brace"
   },
   {
     "id": "dragonfang",
@@ -455,12 +455,12 @@ export const GEN4_HELD_ITEMS = [
     "name": "Full Incense"
   },
   {
-    "id": "payapaberry",
-    "name": "Payapa Berry"
-  },
-  {
     "id": "smoothrock",
     "name": "Smooth Rock"
+  },
+  {
+    "id": "payapaberry",
+    "name": "Payapa Berry"
   },
   {
     "id": "spookyplate",
@@ -543,6 +543,10 @@ export const GEN4_HELD_ITEMS = [
     "name": "Kebia Berry"
   },
   {
+    "id": "watmelberry",
+    "name": "Watmel Berry"
+  },
+  {
     "id": "micleberry",
     "name": "Micle Berry"
   },
@@ -553,10 +557,6 @@ export const GEN4_HELD_ITEMS = [
   {
     "id": "ultraball",
     "name": "Ultra Ball"
-  },
-  {
-    "id": "watmelberry",
-    "name": "Watmel Berry"
   },
   {
     "id": "luckypunch",

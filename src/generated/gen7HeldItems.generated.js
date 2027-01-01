@@ -331,12 +331,12 @@ export const GEN7_HELD_ITEMS = [
     "name": "Maranga Berry"
   },
   {
-    "id": "stickybarb",
-    "name": "Sticky Barb"
-  },
-  {
     "id": "rockiumz",
     "name": "Rockium Z"
+  },
+  {
+    "id": "stickybarb",
+    "name": "Sticky Barb"
   },
   {
     "id": "chopleberry",
@@ -467,12 +467,12 @@ export const GEN7_HELD_ITEMS = [
     "name": "Colbur Berry"
   },
   {
-    "id": "shucaberry",
-    "name": "Shuca Berry"
-  },
-  {
     "id": "cheriberry",
     "name": "Cheri Berry"
+  },
+  {
+    "id": "shucaberry",
+    "name": "Shuca Berry"
   },
   {
     "id": "dreadplate",
@@ -671,12 +671,12 @@ export const GEN7_HELD_ITEMS = [
     "name": "Stone Plate"
   },
   {
-    "id": "aspearberry",
-    "name": "Aspear Berry"
-  },
-  {
     "id": "rarebone",
     "name": "Rare Bone"
+  },
+  {
+    "id": "aspearberry",
+    "name": "Aspear Berry"
   },
   {
     "id": "poweranklet",
@@ -1251,6 +1251,10 @@ export const GEN7_HELD_ITEMS = [
     "name": "Alakazite"
   },
   {
+    "id": "bignugget",
+    "name": "Big Nugget"
+  },
+  {
     "id": "gardevoirite",
     "name": "Gardevoirite"
   },
@@ -1269,10 +1273,6 @@ export const GEN7_HELD_ITEMS = [
   {
     "id": "chilldrive",
     "name": "Chill Drive"
-  },
-  {
-    "id": "bignugget",
-    "name": "Big Nugget"
   },
   {
     "id": "magmarizer",

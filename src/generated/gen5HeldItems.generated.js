@@ -255,6 +255,10 @@ export const GEN5_HELD_ITEMS = [
     "name": "Razor Fang"
   },
   {
+    "id": "stickybarb",
+    "name": "Sticky Barb"
+  },
+  {
     "id": "chartiberry",
     "name": "Charti Berry"
   },
@@ -267,10 +271,6 @@ export const GEN5_HELD_ITEMS = [
     "name": "Mystic Water"
   },
   {
-    "id": "stickybarb",
-    "name": "Sticky Barb"
-  },
-  {
     "id": "leppaberry",
     "name": "Leppa Berry"
   },
@@ -279,16 +279,16 @@ export const GEN5_HELD_ITEMS = [
     "name": "Occa Berry"
   },
   {
+    "id": "watergem",
+    "name": "Water Gem"
+  },
+  {
     "id": "babiriberry",
     "name": "Babiri Berry"
   },
   {
     "id": "laxincense",
     "name": "Lax Incense"
-  },
-  {
-    "id": "watergem",
-    "name": "Water Gem"
   },
   {
     "id": "laggingtail",
@@ -307,12 +307,12 @@ export const GEN5_HELD_ITEMS = [
     "name": "Master Ball"
   },
   {
-    "id": "darkgem",
-    "name": "Dark Gem"
-  },
-  {
     "id": "starfberry",
     "name": "Starf Berry"
+  },
+  {
+    "id": "darkgem",
+    "name": "Dark Gem"
   },
   {
     "id": "nevermeltice",
@@ -535,12 +535,12 @@ export const GEN5_HELD_ITEMS = [
     "name": "Poison Gem"
   },
   {
-    "id": "payapaberry",
-    "name": "Payapa Berry"
-  },
-  {
     "id": "rawstberry",
     "name": "Rawst Berry"
+  },
+  {
+    "id": "payapaberry",
+    "name": "Payapa Berry"
   },
   {
     "id": "ironplate",
@@ -555,12 +555,12 @@ export const GEN5_HELD_ITEMS = [
     "name": "Chilan Berry"
   },
   {
-    "id": "ringtarget",
-    "name": "Ring Target"
-  },
-  {
     "id": "lightball",
     "name": "Light Ball"
+  },
+  {
+    "id": "ringtarget",
+    "name": "Ring Target"
   },
   {
     "id": "fullincense",
@@ -587,6 +587,10 @@ export const GEN5_HELD_ITEMS = [
     "name": "Jaboca Berry"
   },
   {
+    "id": "icyrock",
+    "name": "Icy Rock"
+  },
+  {
     "id": "stoneplate",
     "name": "Stone Plate"
   },
@@ -601,10 +605,6 @@ export const GEN5_HELD_ITEMS = [
   {
     "id": "energypowder",
     "name": "Energy Powder"
-  },
-  {
-    "id": "icyrock",
-    "name": "Icy Rock"
   },
   {
     "id": "mail",
@@ -931,6 +931,10 @@ export const GEN5_HELD_ITEMS = [
     "name": "Power Lens"
   },
   {
+    "id": "powerweight",
+    "name": "Power Weight"
+  },
+  {
     "id": "clawfossil",
     "name": "Claw Fossil"
   },
@@ -953,10 +957,6 @@ export const GEN5_HELD_ITEMS = [
   {
     "id": "nanabberry",
     "name": "Nanab Berry"
-  },
-  {
-    "id": "powerweight",
-    "name": "Power Weight"
   },
   {
     "id": "protector",
